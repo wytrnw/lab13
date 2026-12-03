@@ -26,3 +26,49 @@ void PrintStudentCard(string name, int age, string group)
 
 PrintStudentCard("Егор", 18, "ИСП-525");
 PrintStudentCard("Валерия", 17, "ИСП-676");
+
+
+Console.WriteLine("Шаг 3");
+double CalculateScholarship(double baseAmount, double bonusPercent){
+    return baseAmount + baseAmount * bonusPercent / 100;
+}
+bool IsEligibleForBonus(double averageGrade){
+    return averageGrade >= 4.5;
+} 
+double averageGrade = 4.7;
+
+if(IsEligibleForBonus(averageGrade)){
+    double result = CalculateScholarship(2000, 15); 
+    Console.WriteLine($"Стипендия с надбавкой: {result}");
+}else{
+    double result = CalculateScholarship(2000, 0); 
+    Console.WriteLine($"Стипендия без надбавки: {result}");}
+
+
+
+Console.WriteLine("Шаг 4");
+double CalculateAverageGrade(int[] grades){
+    int sum = 0;
+    foreach (int grade in grades)
+    {
+        sum += grade;
+    }
+    return (double)sum / grades.Length;
+}
+int CountFives(int[] grades){
+    int count = 0;
+    foreach (int grade in grades)
+    {
+        if (grade == 5)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+int[] grades = { 4, 5, 3, 5, 4 };
+double average = CalculateAverageGrade(grades);
+int fivesCount = CountFives(grades);
+
+Console.WriteLine($"Средний балл: {average}");
+Console.WriteLine($"Количество пятёрок: {fivesCount}");
