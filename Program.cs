@@ -72,3 +72,92 @@ int fivesCount = CountFives(grades);
 
 Console.WriteLine($"Средний балл: {average}");
 Console.WriteLine($"Количество пятёрок: {fivesCount}");
+
+
+
+// class Program {
+//     static void Main(){
+//         Console.WriteLine(Add(2, 3));
+//         Console.WriteLine(Add(2.5, 3.5));
+//         Console.WriteLine(Add(2, 3, 4));
+//     }
+//     static int Add(int a, int b){
+//         return a + b;
+//     }
+//     static double Add(double a, double b){
+//         return a + b;
+//     }
+//     static int Add(int a, int b, int c){
+//         return a + b + c;
+//     }
+// }
+
+Console.WriteLine("самостоятельное задание Б");
+PrintPerson("Иван", 25);
+PrintPerson("Мария", 30);
+PrintPerson("Пётр", 19);
+
+void PrintPerson(string name, int age){
+    Console.WriteLine($"Имя: {name}, возраст: {age}");
+}
+Console.WriteLine("Самостоятельное задание В");
+int number = 7;
+if (IsEven(number)){
+    Console.WriteLine($"{number} - чётное");
+}else {
+    Console.WriteLine($"{number} - нечётное");
+}
+bool IsEven(int number){
+    return number % 2 == 0;
+}
+
+
+
+Console.Write("Введите свою фамилию: ");
+string surname = Console.ReadLine()!.Trim();
+if (string.IsNullOrEmpty(surname)) {
+Console.WriteLine("Фамилия не введена. Завершение работы.");
+return;
+}
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear);
+var assigned = Enumerable.Range(1, 10)
+.OrderBy(_ => rnd.Next())
+.Take(2)
+.OrderBy(x => x)
+.ToList();
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}");
+
+
+Console.WriteLine("вариант 7");
+int FindMin(int[] numbers){
+    int min = numbers[0];
+    foreach (int n in numbers){
+        if (n < min){
+            min = n;
+        }
+    }
+    return min;
+}
+int[] array = {5, 12, 3, 19, 7};
+Console.WriteLine($"Минимум:{FindMin(array)}");
+
+Console.WriteLine("вариант 9");
+bool ContainsValue(int[] numbers, int target) {
+    foreach (int number in numbers) {
+        if (number == target) {
+            return true;
+        }
+    }
+    return false;
+}
+
+int[] values = { 1042, 1058, 1071, 1093, 1105 };
+
+Console.Write("Введите число: ");
+int target = int.Parse(Console.ReadLine()!);
+
+if (ContainsValue(values, target)) {
+    Console.WriteLine("Найдено");
+} else {
+    Console.WriteLine("Не найдено");
+}
